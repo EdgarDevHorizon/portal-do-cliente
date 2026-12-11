@@ -1,0 +1,17 @@
+# Profile de desenvolvimento local (padrao).
+# PostgreSQL e MongoDB locais; tudo pode ser sobrescrito por variavel de ambiente.
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/qwerty_portal}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+  flyway:
+    # O Flyway usa o dono das tabelas; a API usa DB_USERNAME (role sem posse, ver docs/banco-de-dados.md).
+    user: ${FLYWAY_USER:${DB_USERNAME:postgres}}
+    password: ${FLYWAY_PASSWORD:${DB_PASSWORD:postgres}}
+  mongodb:
+    uri: ${MONGODB_URI:mongodb://localhost:27017/qwerty_portal}
+
+logging:
+  level:
+    br.com.qwerty.portal: DEBUG

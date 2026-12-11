@@ -1,0 +1,18 @@
+# Producao: nenhuma URL ou credencial tem valor padrao. Faltando variavel, a aplicacao nao sobe.
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  flyway:
+    user: ${FLYWAY_USER}
+    password: ${FLYWAY_PASSWORD}
+  mongodb:
+    uri: ${MONGODB_URI}
+
+portal:
+  db:
+    require-non-owner: ${DB_REQUIRE_NON_OWNER:true}
+  security:
+    jwt:
+      secret: ${JWT_SECRET}

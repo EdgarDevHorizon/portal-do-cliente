@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Digazinho, mascote do Assistente QWERTY (acenando)</title>
+  <defs>
+    <linearGradient id="face" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7C88FF"/><stop offset="1" stop-color="#3B4BF5"/></linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".35"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+    <radialGradient id="eyeGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#7FE3FF" stop-opacity=".55"/><stop offset="1" stop-color="#7FE3FF" stop-opacity="0"/></radialGradient>
+    <mask id="knock" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+      <rect width="512" height="512" fill="#fff"/>
+      <path d="M232 282 L282 332 L380 214" fill="none" stroke="#000" stroke-width="84" stroke-linecap="round" stroke-linejoin="round"/>
+    </mask>
+  </defs>
+  <!-- sombra -->
+  <ellipse cx="256" cy="478" rx="128" ry="16" fill="#000" fill-opacity=".16"/>
+  <!-- antena com brilho de IA -->
+  <path d="M256 120 L256 74" stroke="#2A37C2" stroke-width="12" stroke-linecap="round"/>
+  <path d="M256 30 C260 50 266 56 286 60 C266 64 260 70 256 90 C252 70 246 64 226 60 C246 56 252 50 256 30 Z" fill="#FFC46B"/>
+  <!-- braços -->
+  <path d="M114 318 Q76 290 80 234" fill="none" stroke="#2A37C2" stroke-width="28" stroke-linecap="round"/>
+  <circle cx="80" cy="222" r="22" fill="#6C7BFF"/>
+  <path d="M398 318 Q430 344 430 378" fill="none" stroke="#2A37C2" stroke-width="28" stroke-linecap="round"/>
+  <circle cx="430" cy="384" r="22" fill="#6C7BFF"/>
+  <!-- pés -->
+  <rect x="170" y="440" width="64" height="32" rx="16" fill="#1E2799"/>
+  <rect x="278" y="440" width="64" height="32" rx="16" fill="#1E2799"/>
+  <!-- corpo: tecla -->
+  <rect x="110" y="142" width="292" height="304" rx="84" fill="#1E2799"/>
+  <rect x="110" y="118" width="292" height="304" rx="84" fill="url(#face)"/>
+  <rect x="128" y="130" width="256" height="110" rx="60" fill="url(#shine)"/>
+  <!-- rosto: tela -->
+  <rect x="148" y="168" width="216" height="148" rx="46" fill="#0B0D14"/>
+  <rect x="148" y="168" width="216" height="148" rx="46" fill="none" stroke="#FFFFFF" stroke-opacity=".12" stroke-width="3"/>
+  <circle cx="212" cy="236" r="40" fill="url(#eyeGlow)"/><circle cx="300" cy="236" r="40" fill="url(#eyeGlow)"/>
+  <ellipse cx="212" cy="236" rx="17" ry="24" fill="#A5F0FF"/><ellipse cx="300" cy="236" rx="17" ry="24" fill="#A5F0FF"/>
+  <circle cx="218" cy="226" r="6" fill="#FFFFFF"/><circle cx="306" cy="226" r="6" fill="#FFFFFF"/>
+  <path d="M228 278 Q256 302 284 278" fill="none" stroke="#A5F0FF" stroke-width="9" stroke-linecap="round"/>
+  <!-- bochechas -->
+  <circle cx="134" cy="300" r="13" fill="#FF8FB1" fill-opacity=".55"/>
+  <circle cx="378" cy="300" r="13" fill="#FF8FB1" fill-opacity=".55"/>
+  <!-- emblema Q-check no peito -->
+  <g transform="translate(256 372) scale(.2) translate(-259 -239)">
+    <circle cx="236" cy="238" r="98" fill="none" stroke="#fff" stroke-width="48" mask="url(#knock)"/>
+    <path d="M232 282 L282 332 L380 214" fill="none" stroke="#fff" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  
+</svg>

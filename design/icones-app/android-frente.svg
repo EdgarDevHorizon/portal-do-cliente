@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1024" height="1024">
+  <title>Ícone adaptativo Android: android-frente</title>
+  <defs><mask id="knock" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+      <rect width="512" height="512" fill="#fff"/>
+      <path d="M232 282 L282 332 L380 214" fill="none" stroke="#000" stroke-width="84" stroke-linecap="round" stroke-linejoin="round"/>
+    </mask></defs>
+  <g transform="translate(256 256) scale(.72) translate(-259 -239)">
+    <circle cx="236" cy="238" r="98" fill="none" stroke="#fff" stroke-width="44" mask="url(#knock)"/>
+    <path d="M232 282 L282 332 L380 214" fill="none" stroke="#fff" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

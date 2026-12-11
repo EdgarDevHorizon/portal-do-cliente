@@ -1,0 +1,106 @@
+# Configuracao base. Segredos e URLs vem sempre de variaveis de ambiente.
+spring:
+  application:
+    name: portal-backend
+  profiles:
+    default: dev
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    # {vendor} = postgresql em producao, h2 nos testes (gatilhos append-only sao especificos do banco)
+    locations: classpath:db/migration/common,classpath:db/migration/{vendor}
+    placeholders:
+      json_type: ${portal.db.json-type}
+      # Role da aplicacao que recebe os GRANTs no callback afterMigrate (so PostgreSQL).
+      app_db_role: ${portal.db.app-role}
+  jackson:
+    deserialization:
+      # Valores em centavos (e timecodes em ms) sao inteiros: 1000.5 vira 400, nunca 1000 em silencio.
+      accept-float-as-int: false
+  servlet:
+    multipart:
+      max-file-size: ${UPLOAD_MAX_FILE_SIZE:2GB}
+      max-request-size: ${UPLOAD_MAX_FILE_SIZE:2GB}
+      # Arquivos grandes vao para disco temporario, nao para a memoria.
+      file-size-threshold: 1MB
+  # spring.mongodb.uri fica nos profiles (dev/prod); nos testes o MongoDB embutido define host e porta.
+  ai:
+    model:
+      # AI_PROVIDER: none | openai | anthropic. Sem provedor, a IA fica desligada.
+      chat: ${AI_PROVIDER:none}
+      embedding: none
+      image: none
+      moderation: none
+      audio:
+        speech: none
+        transcription: none
+    openai:
+      api-key: ${OPENAI_API_KEY:}
+      # Qualquer provedor compativel com a OpenAI (termina em /v1). Ex.: Groq = https://api.groq.com/openai/v1
+      base-url: ${OPENAI_BASE_URL:https://api.openai.com/v1}
+      chat:
+        model: ${AI_MODEL:gpt-4o-mini}
+        max-tokens: ${AI_MAX_TOKENS:4000}
+    anthropic:
+      api-key: ${ANTHROPIC_API_KEY:}
+      chat:
+        # Claude Opus 5.5 (o atual). Sem temperature/top_p: a API Anthropic recusa parametros de amostragem.
+        model: ${AI_MODEL:claude-opus-5-5}
+        max-tokens: ${AI_MAX_TOKENS:4000}
+
+server:
+  error:
+    include-message: never
+    include-stacktrace: never
+
+portal:
+  db:
+    # Tipo usado para colunas JSON (jsonb no PostgreSQL).
+    json-type: jsonb
+    # Usuario com que a API conecta (DB_USERNAME). Recebe so DML; nao pode ser dono das tabelas.
+    app-role: ${DB_USERNAME:qwerty_app}
+    # true: a API nao sobe se o usuario da conexao for superusuario ou dono de approvals/audit_log.
+    require-non-owner: ${DB_REQUIRE_NON_OWNER:false}
+  storage:
+    local-root: ${STORAGE_LOCAL_ROOT:./var/storage}
+    # Sem valor, a chave das URLs assinadas e derivada do JWT_SECRET.
+    signing-secret: ${STORAGE_SIGNING_SECRET:}
+    # Base publica das URLs de midia (ex.: http://192.168.0.10:8080). Vazio = host da requisicao.
+    public-base-url: ${STORAGE_PUBLIC_BASE_URL:}
+    image-url-ttl: ${STORAGE_IMAGE_URL_TTL:PT5M}
+    video-url-ttl: ${STORAGE_VIDEO_URL_TTL:PT2H}
+  video:
+    # local | cloudflare-stream (esqueleto, fase 4)
+    provider: ${VIDEO_PROVIDER:local}
+    cloudflare:
+      account-id: ${CLOUDFLARE_ACCOUNT_ID:}
+      api-token: ${CLOUDFLARE_STREAM_API_TOKEN:}
+      customer-subdomain: ${CLOUDFLARE_STREAM_CUSTOMER_SUBDOMAIN:}
+  ai:
+    # Limite de chamadas a IA por usuario (em memoria) e tamanho maximo da pergunta.
+    rate-limit:
+      per-user: ${AI_LIMIT_PER_USER:30}
+      window: ${AI_LIMIT_WINDOW:PT1H}
+    max-message-chars: ${AI_MAX_MESSAGE_CHARS:1000}
+    history-messages: ${AI_HISTORY_MESSAGES:10}
+  security:
+    jwt:
+      # Obrigatorio: no minimo 32 bytes. Ex.: openssl rand -base64 48
+      secret: ${JWT_SECRET:}
+      issuer: qwerty-portal
+      ttl: ${JWT_TTL:PT8H}
+    login-rate-limit:
+      per-ip: ${LOGIN_LIMIT_PER_IP:30}
+      per-email: ${LOGIN_LIMIT_PER_EMAIL:10}
+      window: ${LOGIN_LIMIT_WINDOW:PT15M}
+  invitations:
+    ttl: P7D
+  bootstrap-admin:
+    # Cria o primeiro admin na inicializacao se ainda nao existir nenhum.
+    email: ${PORTAL_BOOTSTRAP_ADMIN_EMAIL:}
+    password: ${PORTAL_BOOTSTRAP_ADMIN_PASSWORD:}
+    full-name: ${PORTAL_BOOTSTRAP_ADMIN_NAME:Administrador}
+    # true: na proxima subida, troca a senha do admin com este e-mail pela de cima (minimo 12). Depois, false.
+    reset-password: ${PORTAL_BOOTSTRAP_ADMIN_RESET_PASSWORD:false}

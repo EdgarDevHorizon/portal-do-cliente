@@ -1,0 +1,28 @@
+# Java / Maven
+backend/target/
+# Arquivos de entregaveis gravados no disco local (profile dev)
+backend/var/
+*.class
+*.log
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.project
+.classpath
+.settings/
+
+# Segredos e ambiente local
+.env
+.env.*
+!.env.example
+!.env.docker.example
+
+# Node / Expo (fase do app mobile)
+node_modules/
+mobile/.expo/
+
+# SO
+.DS_Store
+Thumbs.db

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+  <title>Fundo do app (escuro): login e splash</title>
+  <defs>
+    <radialGradient id="glowA" cx=".85" cy=".08" r=".7">
+      <stop offset="0" stop-color="#3B4BF5" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#3B4BF5" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx=".05" cy=".95" r=".65">
+      <stop offset="0" stop-color="#8B5CF6" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="keys" width="120" height="120" patternUnits="userSpaceOnUse">
+      <rect x="14" y="14" width="92" height="92" rx="24" fill="none" stroke="#FFFFFF" stroke-opacity=".05" stroke-width="2"/>
+    </pattern>
+    <linearGradient id="fadeKeys" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".55" stop-color="#fff" stop-opacity=".15"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="keysMask"><rect width="1080" height="1920" fill="url(#fadeKeys)"/></mask>
+  </defs>
+  <rect width="1080" height="1920" fill="#0B0D14"/>
+  <rect width="1080" height="1920" fill="url(#glowA)"/>
+  <rect width="1080" height="1920" fill="url(#glowB)"/>
+  <rect width="1080" height="1920" fill="url(#keys)" mask="url(#keysMask)"/>
+  <!-- linha do tempo de vídeo com marcadores de comentário: o produto como motivo -->
+  <g transform="translate(0 1560)" opacity=".9">
+    <rect x="120" y="0" width="840" height="8" rx="4" fill="#FFFFFF" fill-opacity=".10"/>
+    <rect x="120" y="0" width="520" height="8" rx="4" fill="#7C88FF" fill-opacity=".75"/>
+    <circle cx="640" cy="4" r="14" fill="#ECEEF5"/>
+    <g>
+      <circle cx="262" cy="-34" r="16" fill="#7FDBA5"/>
+      <rect x="260" y="-18" width="4" height="18" fill="#7FDBA5"/>
+      <circle cx="455" cy="-34" r="16" fill="#FFC46B"/>
+      <rect x="453" y="-18" width="4" height="18" fill="#FFC46B"/>
+      <circle cx="780" cy="-34" r="16" fill="#7C88FF" fill-opacity=".6"/>
+      <rect x="778" y="-18" width="4" height="18" fill="#7C88FF" fill-opacity=".6"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+  <title>Fundo padrão das telas (escuro)</title>
+  <defs>
+    <radialGradient id="glowA" cx=".9" cy=".02" r=".75"><stop offset="0" stop-color="#3B4BF5" stop-opacity=".5"/><stop offset="1" stop-color="#3B4BF5" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glowB" cx="0" cy="1" r=".7"><stop offset="0" stop-color="#8B5CF6" stop-opacity=".3"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glowC" cx=".1" cy=".35" r=".45"><stop offset="0" stop-color="#1E2799" stop-opacity=".35"/><stop offset="1" stop-color="#1E2799" stop-opacity="0"/></radialGradient>
+    <pattern id="keys" width="120" height="120" patternUnits="userSpaceOnUse"><rect x="14" y="14" width="92" height="92" rx="24" fill="none" stroke="#FFFFFF" stroke-opacity=".045" stroke-width="2"/></pattern>
+    <linearGradient id="fadeKeys" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fff" stop-opacity=".15"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <mask id="keysMask"><rect width="1080" height="1920" fill="url(#fadeKeys)"/></mask>
+  </defs>
+  <rect width="1080" height="1920" fill="#07080E"/>
+  <rect width="1080" height="1920" fill="url(#glowA)"/>
+  <rect width="1080" height="1920" fill="url(#glowC)"/>
+  <rect width="1080" height="1920" fill="url(#glowB)"/>
+  <rect width="1080" height="1920" fill="url(#keys)" mask="url(#keysMask)"/>
+</svg>

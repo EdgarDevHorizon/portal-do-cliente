@@ -1,0 +1,33 @@
+# Testes automatizados: nenhum servico externo.
+# PostgreSQL -> H2 em memoria no modo PostgreSQL; MongoDB -> embutido (flapdoodle); IA desligada.
+spring:
+  datasource:
+    url: jdbc:h2:mem:portal;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+  ai:
+    model:
+      chat: none
+
+de:
+  flapdoodle:
+    mongodb:
+      embedded:
+        version: 8.0.4
+
+portal:
+  db:
+    json-type: CHARACTER VARYING
+  security:
+    jwt:
+      secret: segredo-de-teste-com-mais-de-32-bytes-0123456789
+  bootstrap-admin:
+    email: ""
+    password: ""
+  storage:
+    local-root: target/test-storage
+  ai:
+    rate-limit:
+      per-user: 5
+      window: PT1H
+    max-message-chars: 1000

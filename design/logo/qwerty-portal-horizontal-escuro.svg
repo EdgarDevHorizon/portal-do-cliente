@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" width="1280" height="320">
+  <title>Portal do Cliente QWERTY: logo horizontal (fundo escuro)</title>
+  <defs>
+    <linearGradient id="face" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7C88FF"/>
+      <stop offset="1" stop-color="#3B4BF5"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".28"/>
+      <stop offset=".5" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="knock" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+      <rect width="512" height="512" fill="#fff"/>
+      <path d="M232 282 L282 332 L380 214" fill="none" stroke="#000" stroke-width="84" stroke-linecap="round" stroke-linejoin="round"/>
+    </mask>
+  </defs>
+  <g transform="translate(24 16) scale(.56)">
+    <rect x="48" y="68" width="416" height="408" rx="104" fill="#1E2799"/>
+    <rect x="48" y="40" width="416" height="408" rx="104" fill="url(#face)"/>
+    <rect x="64" y="52" width="384" height="200" rx="92" fill="url(#shine)"/>
+    <circle cx="236" cy="238" r="98" fill="none" stroke="#fff" stroke-width="44" mask="url(#knock)"/>
+    <path d="M232 282 L282 332 L380 214" fill="none" stroke="#fff" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="330" y="178" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="132" font-weight="800" letter-spacing="6" fill="#ECEEF5">QWERTY</text>
+  <text x="336" y="250" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="44" font-weight="600" letter-spacing="10" fill="#A5AEFF">PORTAL DO CLIENTE</text>
+</svg>
